@@ -5,12 +5,32 @@ may fail; in that case the original program is retained. scipy is required.
 """
 from .core import graph,recipes,emit,verify
 
-def optimize_joint(p,program,seconds=2):
+def optimize_joint(p,program,seconds=2,new_intermediates=0):
     import numpy as np
     from scipy.optimize import milp,Bounds,LinearConstraint
     from scipy.sparse import coo_matrix
     original,_=graph(p,program)
     vals=list(dict.fromkeys(v for v,r in original)); index={v:i for i,v in enumerate(vals)}
+    if new_intermediates:
+        from math import gcd
+        targets=list(set(p['targets'])); pool=set()
+        for a in targets:
+            for b in targets:
+                pool.update((gcd(a,b),abs(a-b)))
+                if b and a%b==0: pool.add(a//b)
+        scored=[]
+        for x in pool:
+            if x in index or not 0<x<=p['value_limit']: continue
+            if next(recipes(x,index),None) is None: continue
+            # Benefit proxy counts arithmetic connections to multiple targets.
+            utility=0
+            for t in targets:
+                if (t-x in index or t+x in index or x-t in index or
+                    (t%x==0 and t//x in index) or t*x in index or
+                    (x%t==0 and x//t in index)): utility+=1
+            if utility: scored.append((utility,x))
+        vals.extend(x for _,x in sorted(scored,reverse=True)[:new_intermediates])
+        index={v:i for i,v in enumerate(vals)}
     initial=set(p['starting_values']); n=len(vals); ops=[]; choices=[[] for _ in vals]
     for v in vals:
         if v in initial: continue
