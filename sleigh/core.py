@@ -1,5 +1,6 @@
 """Exact arithmetic replay, SSA construction, bounded recipe rewriting and allocation."""
 import json
+from math import isqrt
 from collections import Counter
 
 def arithmetic(op,a,b,limit):
@@ -96,4 +97,41 @@ def optimize(p,program,passes=2):
         if result is not None and len(result)<len(best): best=result; changed=True
         if not changed: break
         nodes,roots=graph(p,best)
+    return best
+
+def optimize_depth2(p,program,node_budget=16,input_budget=40,max_seconds=2):
+    """Bounded two-operation bridge search; exact replay gates heuristic candidates.
+
+    This is single-output cone repair, not complete multi-output synthesis.
+    The full graph retains other target roots and external consumers.
+    """
+    from time import monotonic
+    deadline=monotonic()+max_seconds
+    best=program; nodes,roots=graph(p,best); live=closure(nodes,roots)
+    ranked=sorted((n for n in live if nodes[n][1]),key=lambda n:len(closure(nodes,[n])),reverse=True)[:node_budget]
+    for n in ranked:
+        t=nodes[n][0]; values={v:i for i,(v,_) in enumerate(nodes[:n]) if i in live}
+        # Favor recent existing results, while retaining starting values.
+        selected=list(values.items())[-input_budget:]+[(v,i) for i,(v,r) in enumerate(nodes[:n]) if r is None]
+        values=dict(selected); tried=set(); incumbent_nodes=len(closure(nodes,roots))
+        for a,ia in list(values.items()):
+            inverses=[('+',t-a,False),('-',t+a,False),('-',a-t,True),('*',t//a if t%a==0 else 0,False),('/',t*a,False),('/',a//t if a%t==0 else 0,True)]
+            if ia==next(iter(values.values())) and isqrt(t)**2==t:
+                inverses.append(('*',isqrt(t),2))
+            for op,x,reverse in inverses:
+                if not 0<x<=p['value_limit']: continue
+                for inner in recipes(x,values):
+                    if monotonic()>deadline: return best
+                    key=(inner,op,ia,reverse)
+                    if key in tried: continue
+                    tried.add(key)
+                    # Insert bridge before n; shift every old dependency at/after n.
+                    shift=lambda k:k+1 if k>=n else k
+                    cand=[(v,(r[0],shift(r[1]),shift(r[2]))) if r else (v,None) for v,r in nodes]
+                    cand.insert(n,(x,inner)); cand[n+1]=(t,(op,n,n) if reverse==2 else ((op,ia,n) if reverse else (op,n,ia)))
+                    rr=[shift(r) for r in roots]
+                    if len(closure(cand,rr))>=incumbent_nodes: continue
+                    out=emit(p,cand,rr)
+                    if out is not None and len(out)<len(best):
+                        return optimize(p,out)  # Rebuild SSA indices before another repair.
     return best

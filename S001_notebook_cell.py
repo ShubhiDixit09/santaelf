@@ -1,5 +1,6 @@
 """Exact arithmetic replay, SSA construction, bounded recipe rewriting and allocation."""
 import json
+from math import isqrt
 from collections import Counter
 
 def arithmetic(op,a,b,limit):
@@ -98,6 +99,40 @@ def optimize(p,program,passes=2):
         nodes,roots=graph(p,best)
     return best
 
+def optimize_depth2(p,program,node_budget=16,input_budget=40):
+    """Bounded two-operation bridge search; exact replay gates heuristic candidates.
+
+    This is single-output cone repair, not complete multi-output synthesis.
+    The full graph retains other target roots and external consumers.
+    """
+    best=program; nodes,roots=graph(p,best); live=closure(nodes,roots)
+    ranked=sorted((n for n in live if nodes[n][1]),key=lambda n:len(closure(nodes,[n])),reverse=True)[:node_budget]
+    for n in ranked:
+        t=nodes[n][0]; values={v:i for i,(v,_) in enumerate(nodes[:n]) if i in live}
+        # Favor recent existing results, while retaining starting values.
+        selected=list(values.items())[-input_budget:]+[(v,i) for i,(v,r) in enumerate(nodes[:n]) if r is None]
+        values=dict(selected); tried=set(); incumbent_nodes=len(closure(nodes,roots))
+        for a,ia in list(values.items()):
+            inverses=[('+',t-a,False),('-',t+a,False),('-',a-t,True),('*',t//a if t%a==0 else 0,False),('/',t*a,False),('/',a//t if a%t==0 else 0,True)]
+            if ia==next(iter(values.values())) and isqrt(t)**2==t:
+                inverses.append(('*',isqrt(t),2))
+            for op,x,reverse in inverses:
+                if not 0<x<=p['value_limit']: continue
+                for inner in recipes(x,values):
+                    key=(inner,op,ia,reverse)
+                    if key in tried: continue
+                    tried.add(key)
+                    # Insert bridge before n; shift every old dependency at/after n.
+                    shift=lambda k:k+1 if k>=n else k
+                    cand=[(v,(r[0],shift(r[1]),shift(r[2]))) if r else (v,None) for v,r in nodes]
+                    cand.insert(n,(x,inner)); cand[n+1]=(t,(op,n,n) if reverse==2 else ((op,ia,n) if reverse else (op,n,ia)))
+                    rr=[shift(r) for r in roots]
+                    if len(closure(cand,rr))>=incumbent_nodes: continue
+                    out=emit(p,cand,rr)
+                    if out is not None and len(out)<len(best):
+                        return optimize(p,out)  # Rebuild SSA indices before another repair.
+    return best
+
 """Run after defining sleigh/core.py in the same notebook cell, or from repository."""
 from pathlib import Path
 import csv,json,time,hashlib
@@ -148,3 +183,19 @@ with output.open() as f:
 report=dict(experiment='S001',notebook='Mistletoe & Moonlight',baseline=before,score=score,saved=before-score,changed_puzzles=sum(r['saved']>0 for r in receipts),seconds=time.time()-start,rejected_input_programs=rejected,output_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),kaggle_submitted=False)
 Path('/kaggle/working/s001_receipt.json').write_text(json.dumps(report,indent=2))
 print('S001_FINAL',json.dumps(report),flush=True)
+
+# Bounded S001B pilot; run after kaggle_run.py in the same Python session.
+from time import monotonic
+pilot_ids=sorted(bank,key=lambda pid:len(bank[pid]),reverse=True)[:40]
+bridge_start=monotonic(); bridge_before=sum(map(len,bank.values())); bridge_changes=[]
+for k,pid in enumerate(pilot_ids):
+    old=len(bank[pid]); candidate=optimize_depth2(puzzle_map[pid],bank[pid],node_budget=8,input_budget=32)
+    verify(puzzle_map[pid],candidate)
+    if len(candidate)<old: bank[pid]=candidate; bridge_changes.append(dict(id=pid,saved=old-len(candidate)))
+    print('S001B_PROGRESS',k+1,'saved',sum(r['saved'] for r in bridge_changes),flush=True)
+    if monotonic()-bridge_start>600: break
+bridge_report=dict(experiment='S001B',puzzles_tested=k+1,before=bridge_before,score=sum(map(len,bank.values())),changes=bridge_changes,seconds=monotonic()-bridge_start,kaggle_submitted=False)
+Path('/kaggle/working/s001b_receipt.json').write_text(json.dumps(bridge_report,indent=2))
+with open('/kaggle/working/mistletoe_submission.csv','w',newline='') as f:
+    w=csv.writer(f); w.writerow(['id','program']); w.writerows((pid,json.dumps(bank[pid],separators=(',',':'))) for pid in sorted(bank))
+print('S001B_FINAL',json.dumps(bridge_report),flush=True)

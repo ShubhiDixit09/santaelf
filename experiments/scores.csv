@@ -1,3 +1,6 @@
 date,experiment,score,status,source
 2026-11-27,public_baseline,127662,Kaggle confirmed,scriptVersionId=374525447
 2026-11-27,S001,,implementation tested; competition run pending,
+2026-11-27,live_public_dataset,127648,Kaggle local replay; not submitted,attached ozertuu verified programs
+2026-11-27,S001,127648,local full pass; zero own savings,private draft
+2026-11-27,S001B,127648,40-puzzle pilot; zero own savings,private draft

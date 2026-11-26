@@ -1,1 +1,3 @@
 Keep this repository updated for every experiment and confirmed Kaggle score. Preserve the incumbent independently for every puzzle. Record baseline hashes, provenance, exact local scores, invalid candidate counts, time budgets and Kaggle submission version IDs. Never claim a synthetic result as a competition result. Keep Kaggle notebooks private. Never commit credentials or change visibility. Verify arithmetic with exact integers and validate exported CSV before upload. Keep research hypotheses separate from implemented and tested functionality.
+
+Use unique cute custom names for every notebook submitted; first run: Mistletoe & Moonlight — S001. Names do not imply attribution: retain upstream credits in source/documentation.
