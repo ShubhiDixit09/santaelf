@@ -1,0 +1,3 @@
+date,experiment,score,status,source
+2026-11-27,public_baseline,127662,Kaggle confirmed,scriptVersionId=374525447
+2026-11-27,S001,,implementation tested; competition run pending,
