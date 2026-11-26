@@ -1,0 +1,10 @@
+{
+  "experiment": "S006_connected_deep",
+  "puzzles": 40,
+  "trials": 80,
+  "regions": 876,
+  "score": 127648,
+  "changes": [],
+  "seconds": 101.34483532100012,
+  "kaggle_submitted": false
+}

@@ -1,0 +1,79 @@
+{
+  "experiment": "S007_joint_longer_budget",
+  "puzzles": 8,
+  "score": 127648,
+  "seconds": 51.96591369499993,
+  "details": [
+    {
+      "status": 1,
+      "recipes": 1419,
+      "improved": false,
+      "id": "scored_0051",
+      "before": 273,
+      "after": 273
+    },
+    {
+      "status": 1,
+      "recipes": 1375,
+      "improved": false,
+      "id": "scored_0183",
+      "before": 271,
+      "after": 271
+    },
+    {
+      "status": 0,
+      "recipes": 423,
+      "improved": false,
+      "mip_gap": 0.0,
+      "id": "scored_0068",
+      "before": 114,
+      "after": 114
+    },
+    {
+      "status": 0,
+      "recipes": 94,
+      "improved": false,
+      "mip_gap": 0.0,
+      "id": "scored_0913",
+      "before": 25,
+      "after": 25
+    },
+    {
+      "status": 0,
+      "recipes": 449,
+      "improved": false,
+      "mip_gap": 0.0,
+      "id": "scored_0025",
+      "before": 114,
+      "after": 114
+    },
+    {
+      "status": 0,
+      "recipes": 83,
+      "improved": false,
+      "mip_gap": 0.0,
+      "id": "scored_0376",
+      "before": 23,
+      "after": 23
+    },
+    {
+      "status": 0,
+      "recipes": 546,
+      "improved": false,
+      "mip_gap": 0.0,
+      "id": "scored_0385",
+      "before": 110,
+      "after": 110
+    },
+    {
+      "status": 0,
+      "recipes": 1001,
+      "improved": false,
+      "mip_gap": 0.0,
+      "id": "scored_0845",
+      "before": 203,
+      "after": 203
+    }
+  ],
+  "kaggle_submitted": false
+}

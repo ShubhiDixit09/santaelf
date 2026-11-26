@@ -41,3 +41,14 @@ Official puzzles.csv, practice_puzzles.csv and sample_submission.csv were locate
 S004 broad Python pass finished: 1000 puzzles, 6657 regions, no savings.
 
 S006 deeper pilot launched on same exact 40-puzzle set, two seeds (43/101), beam 512, connected region sizes 8/12/16, replacement depth up to 15, 500ms per region, 12 regions per trial, 4 CPU workers maximum. Per-puzzle emitted programs and receipts are checkpointed. Result pending. No duplicate submission: S001 at 127648 is already confirmed. 124000–125000 unachieved.
+
+## Final measured state of this execution
+
+- S006 deep connected-region pilot finished: 40 puzzles × 2 seeds, 80 trials, 876 regions, 101.345 seconds, zero savings, 127648.
+- Diagnostic: the earlier 2-second S002 joint pilot timed out on 38/39 puzzles. Those negatives are not optimality proofs.
+- S007 re-ran 8 diverse puzzles at 25 seconds each, two CPU workers: 6 solved their finite existing-value recipe models to optimality, 2 timed out, none improved emitted programs. Portfolio remains 127648. Full raw report is experiments/foundation_measured/mip_deep_receipt.json.
+- Final exported CSV again passed exact 1000-ID/schema/byte/instruction checks and Python/C++ replay with every per-instruction register state compared. See latest_validation.json.
+- New code and all measured profiler/pilot/ablation/validation receipts are preserved in this repository; live notebook code and output artifacts saved in private version "Cocoa Comet Foundation and Deep Search".
+- No second submission was made because it would duplicate the user's successful 127648 submission (374536181). Original optimizer savings remain zero; the 14-step reduction from 127662 came entirely from public dataset drift.
+
+The foundation engine is implemented and tested, but it did not deliver a competitive score improvement. 124000–125000 was not achieved. The complete research roadmap (beyond the foundation and recorded pilots) is not implemented, nor is global optimality claimed. Do not describe this session as successfully improving the original solver or reaching the user's target.
