@@ -23,3 +23,21 @@ Measured: S001B pilot completed 40 puzzles, 0 additional instructions saved, 0.8
 - S003: shared intermediate GCD/difference/ratio pool, 20 pilot puzzles, 127648, zero original savings.
 
 Conclusion: these search neighborhoods have not beaten the current public bank. 124000–125000 is unachieved. Do not repeatedly rerun unchanged configurations. The research plan is incomplete: next work requires stronger multi-output synthesis or wider cross-program diversity, measured with ablations. Submission requested for the verified 127648 candidate; Kaggle receipt pending.
+
+## S004 correction: implement promised multi-output region synthesis
+
+User correctly identified that earlier S001 code lacked the promised bounded multi-output region search. Added sleigh/regions.py: extracts contiguous SSA regions (4/6/8 operations), preserves every output consumed outside the region AND all target coverage roots inside it, searches jointly for shorter value-level programs using a bounded beam, replaces dependencies, schedules within 48 registers, then verifies the full program. Abstract search pruning is heuristic; no global optimality claim. Region count, input-count and time limits bound compute. Ten unit tests now pass; 60 additional randomized region-preservation checks passed. Shared three-output synthetic fixture shrinks five operations to three. This fills the specific missing engine, but the full research roadmap remains incomplete.
+
+S004 real-data pilot launched: 39 distinct stratified puzzles, 3 seconds and up to 30 regions per puzzle, beam 32. Result pending. User reports submitting S001 manually; do not duplicate that submission. Exact Kaggle score/version awaiting verification.
+
+Confirmed Kaggle submission: Mistletoe & Moonlight — S001, version ID 374536181, score 127648, Success. Submitted manually by user; no duplicate submission needed.
+
+S004 pilot completed: 39 puzzles, 1113 multi-output regions, baseline 127648, result 127648, zero savings. Expanded input selection to include useful earlier intermediates. Full 1000-puzzle S004 pass launched with 0.3 sec/puzzle, beam 32 and up to 12 regions/puzzle; checkpoint every puzzle. Results pending. No duplicate Kaggle upload planned unless a real improvement is verified.
+
+## S005 staged foundation measured completion
+
+Official puzzles.csv, practice_puzzles.csv and sample_submission.csv were located and SHA256 fingerprinted. Profiled all 1000 puzzles into experiments/foundation_measured/puzzle_profile.csv. Exactly 40 disjoint high-cost/shared/medium/random pilot puzzles are stored in pilot40.json. All nine beam (32/128/512) × seed (17/43/101) configurations ran from the same control; 1080 connected regions total, 35.237 wall seconds, zero savings. These are bounded 100ms-region pilot runs, not exhaustive proofs. Full 1000-program Python/C++ replay and per-instruction register traces agree on 127648; final_validation.json records this. Raw receipts, ablations, manifest and profiler are checked into experiments/foundation_measured/.
+
+S004 broad Python pass finished: 1000 puzzles, 6657 regions, no savings.
+
+S006 deeper pilot launched on same exact 40-puzzle set, two seeds (43/101), beam 512, connected region sizes 8/12/16, replacement depth up to 15, 500ms per region, 12 regions per trial, 4 CPU workers maximum. Per-puzzle emitted programs and receipts are checkpointed. Result pending. No duplicate submission: S001 at 127648 is already confirmed. 124000–125000 unachieved.

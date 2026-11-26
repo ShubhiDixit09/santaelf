@@ -42,3 +42,7 @@ g++ -std=c++20 -O2 src/verify.cpp -o verify_cpp
 Upstream baseline copied from Ertuğrul Özer: https://www.kaggle.com/code/ozertuu/santa-2026-multi-engine-frontier-lb-127-648 . Attached dataset: https://www.kaggle.com/datasets/ozertuu/santa-2026-verified-programs . Preserve upstream licensing when importing code/programs. No upstream source or competition data is committed here.
 
 Never commit credentials. Preserve puzzle-level incumbents. Distinguish local scores, Kaggle scores, and aspirational targets.
+
+## Staged foundation update
+
+The originally missing C++ search and connected-region engine are now implemented in `src/engines/exact_rewrite.cpp` and `sleigh/foundation.py`. All requested profiler fields and the exact disjoint 40-puzzle selection are implemented. See [acceptance checklist](docs/FOUNDATION_ACCEPTANCE.md) and [raw measured results](experiments/foundation_measured/receipt.json). Nine configurations tested 1080 regions with no savings. Both verifiers compared every register after every instruction across the complete 1000-puzzle bank. Fourteen tests pass. The deeper connected-region pilot is recorded separately and must not be conflated with the completed foundation sweep.

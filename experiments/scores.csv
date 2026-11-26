@@ -8,3 +8,6 @@ date,experiment,score,status,source
 2026-11-27,S002,127648,39-puzzle joint recipe pilot; zero own savings,private draft
 2026-11-27,independent_cpp,127648,1000-puzzle exact replay passed,private draft
 2026-11-27,S003,127648,20-puzzle shared intermediate pilot; zero own savings,private draft
+2026-11-27,S001_submission,127648,Kaggle Success confirmed; submitted by user,scriptVersionId=374536181
+2026-11-27,S004_full,127648,1000 puzzles 6657 regions; zero savings,private runtime
+2026-11-27,S005_foundation,127648,9 configs 40 fixed puzzles 1080 regions; zero savings,experiments/foundation_measured/receipt.json

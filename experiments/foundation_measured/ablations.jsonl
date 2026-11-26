@@ -1,0 +1,9 @@
+{"experiment": "S005_foundation", "beam": 32, "seed": 17, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 2.618867700999999, "saved_per_wall_minute": 0.0, "changes": []}
+{"experiment": "S005_foundation", "beam": 32, "seed": 43, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 2.025160193999909, "saved_per_wall_minute": 0.0, "changes": []}
+{"experiment": "S005_foundation", "beam": 32, "seed": 101, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 1.9236189170001126, "saved_per_wall_minute": 0.0, "changes": []}
+{"experiment": "S005_foundation", "beam": 128, "seed": 17, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 4.26963225999998, "saved_per_wall_minute": 0.0, "changes": []}
+{"experiment": "S005_foundation", "beam": 128, "seed": 43, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 3.582290793000084, "saved_per_wall_minute": 0.0, "changes": []}
+{"experiment": "S005_foundation", "beam": 128, "seed": 101, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 3.385271697999997, "saved_per_wall_minute": 0.0, "changes": []}
+{"experiment": "S005_foundation", "beam": 512, "seed": 17, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 6.6299975739998445, "saved_per_wall_minute": 0.0, "changes": []}
+{"experiment": "S005_foundation", "beam": 512, "seed": 43, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 5.45012640799996, "saved_per_wall_minute": 0.0, "changes": []}
+{"experiment": "S005_foundation", "beam": 512, "seed": 101, "puzzles": 40, "regions": 120, "saved": 0, "seconds": 5.3521412290001535, "saved_per_wall_minute": 0.0, "changes": []}

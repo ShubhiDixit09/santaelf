@@ -6,7 +6,7 @@
 #include <set>
 #include <stdexcept>
 using U=std::uint64_t;
-int main(){try{
+int main(int argc,char**argv){bool trace=argc>1&&std::string(argv[1])=="--trace";try{
  int nr,ns,nt,n; U limit; if(!(std::cin>>nr>>limit>>ns)) throw std::runtime_error("header");
  if(nr!=48||ns<1||ns>nr||limit>1000000000000000000ULL)throw std::runtime_error("limits");
  std::array<U,48> r{}; std::array<bool,48> defined{}; std::set<U> seen,targets;
@@ -24,6 +24,7 @@ int main(){try{
    default:throw std::runtime_error("operator");
   }
   if(!v||v>limit)throw std::runtime_error("value");r[d]=v;defined[d]=true;seen.insert(v);
+  if(trace){for(int z=0;z<nr;z++){if(z)std::cerr<<' ';if(defined[z])std::cerr<<r[z];else std::cerr<<"-";}std::cerr<<'\n';}
  }
  for(U t:targets)if(!seen.count(t))throw std::runtime_error("coverage");
  std::cout<<n<<'\n';return 0;
